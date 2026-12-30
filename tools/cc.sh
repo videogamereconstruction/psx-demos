@@ -1,0 +1,5 @@
+#!/bin/sh
+# cc.sh OUT.exe [-Dflag ...] file.c ... : compile inside the container, from the project folder. Writes OUT.exe, OUT.elf and OUT.map
+T=$(cd "$(dirname "$0")" && pwd); exec docker run --rm --platform linux/amd64 -v "$T":/t -v "$PWD":/w psx-dev sh -c '
+S=/t/sdk/PSn00bSDK-0.24-Linux; B=$S/bin/mipsel-none-elf; L=$S/lib/libpsn00b/release; o=$1; shift; e=${o%.exe}
+$B-gcc -g -O2 -Wall -Wno-missing-braces -Wno-misleading-indentation -Wno-parentheses -Wa,--strip-local-absolute -ffreestanding -fno-builtin -nostdlib -fdata-sections -ffunction-sections -fsigned-char -fno-strict-overflow -fno-strict-aliasing -msoft-float -march=r3000 -mtune=r3000 -mabi=32 -mno-mt -mno-llsc -G8 -fno-pic -mno-abicalls -mgpopt -mno-extern-sdata -static -I$S/include/libpsn00b -Wl,-gc-sections -T$S/lib/libpsn00b/ldscripts/exe.ld -Wl,-Map=$e.map "$@" -o $e.elf -L$L -Wl,--start-group -lpsxgpu_exe_gprel -lpsxgte_exe_gprel -lpsxspu_exe_gprel -lpsxcd_exe_gprel -lpsxpress_exe_gprel -lpsxsio_exe_gprel -lpsxetc_exe_gprel -lpsxapi_exe_gprel -lc_exe_gprel -lgcc -Wl,--end-group && $S/bin/elf2x -q $e.elf $o && $B-size $e.elf && $B-nm -n $e.elf > $e.sym' sh "$@"
