@@ -50,6 +50,6 @@ Rendering the rooms and rebuilding the figures or the sound also needs Blender 5
 
 ## Sources
 
-Textures and models from [Poly Haven](https://polyhaven.com) (CC0), instruments from VCSL and VSCO 2 CE (CC0), some effects from [Kenney](https://kenney.nl) (CC0). Fonts: IM Fell English (OFL) and Schoolbell (Apache 2.0), licenses in `seek/art`. The child's voice is computer speech made from a written description, not a copy of a real person. Some paintings and patterns were made with an image model.
+Textures and models from [Poly Haven](https://polyhaven.com) (CC0), instruments from VCSL and VSCO 2 CE (CC0), some effects from [Kenney](https://kenney.nl) (CC0). Fonts: IM Fell English (OFL) and Schoolbell (Apache 2.0), licenses in `seek/art`. The child's voice is computer speech made from a written description, not a copy of a real person. An image model made the source pictures in `seek/cast/art` and `seek/rooms/art`: the characters' faces and clothes, the doors, the music box, the paintings, the rug and the wallpapers. The exception is `hall_damask.png`, which the room script draws.
 
 Not affiliated with Sony.
